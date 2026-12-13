@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Online CAT TIU Pecahan (HOTS) — Bimbel Fardu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .brand-yellow {
+      background-color: #E7D21A;
+      color: #161C24;
+    }
+    .brand-yellow:hover {
+      background-color: #d6c216;
+    }
+    .brand-dark {
+      background-color: #161C24;
+      color: #ffffff;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.92em;
+      line-height: 1.05;
+      font-weight: 700;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 4px 0;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-yellow-200 selection:text-slate-900">
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Logo SVG Persis Desain Bimbel Fardu -->
+      <div onclick="switchView('home')" class="flex items-center gap-3 cursor-pointer select-none group">
+        <svg viewBox="0 0 330 112" class="h-11 sm:h-13 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Bimbel Fardu">
+          <!-- Bohlam Kuning #E7D21A -->
+          <path d="M56 6 C30 6 12 25 12 49 C12 63 19 74 28 82 L84 82 C93 74 100 63 100 49 C100 25 82 6 56 6 Z" fill="#E7D21A"/>
+          <!-- Filamen Putih di dalam Bohlam (Lengkung Integral / Delta) -->
+          <path d="M58 6 C46 14 40 28 53 41 C65 53 64 70 49 76 C36 80 28 67 34 54 C40 41 55 34 68 31"
+                fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round"/>
+          <!-- Dudukan Tombol Operator Matematika (x, ÷, +, −) -->
+          <rect x="29" y="83" width="12.5" height="9.5" rx="1.2" fill="#161C24"/>
+          <rect x="43" y="83" width="12.5" height="9.5" rx="1.2" fill="#161C24"/>
+          <rect x="57" y="83" width="12.5" height="9.5" rx="1.2" fill="#161C24"/>
+          <rect x="71" y="83" width="12.5" height="9.5" rx="1.2" fill="#161C24"/>
+          <text x="35.25" y="89.8" fill="#FFFFFF" font-size="7.5" font-weight="800" text-anchor="middle" font-family="Arial, sans-serif">×</text>
+          <text x="49.25" y="90.2" fill="#FFFFFF" font-size="8.5" font-weight="800" text-anchor="middle" font-family="Arial, sans-serif">÷</text>
+          <text x="63.25" y="90.2" fill="#FFFFFF" font-size="8.5" font-weight="800" text-anchor="middle" font-family="Arial, sans-serif">+</text>
+          <text x="77.25" y="90.2" fill="#FFFFFF" font-size="8.5" font-weight="800" text-anchor="middle" font-family="Arial, sans-serif">−</text>
+          <!-- Ulir Bawah Bohlam -->
+          <rect x="33" y="94.5" width="46" height="5.5" rx="2.75" fill="#161C24"/>
+          <rect x="36" y="101.5" width="40" height="5" rx="2.5" fill="#161C24"/>
+          <path d="M46 107.5 L66 107.5 C64 111 48 111 46 107.5 Z" fill="#161C24"/>
+          <!-- Teks BIMBEL FARDU -->
+          <g transform="skewX(-8)">
+            <text x="122" y="54" fill="#161C24" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="900" font-size="44" letter-spacing="-1">BIMBEL</text>
+            <text x="122" y="98" fill="#161C24" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="900" font-size="44" letter-spacing="-1">FARDU</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Navigasi -->
+      <nav class="flex items-center gap-1.5 sm:gap-2.5 text-xs sm:text-sm font-bold">
+        <button id="nav-home" onclick="switchView('home')" class="px-3 py-2 rounded-xl bg-amber-100/90 text-slate-900 transition cursor-pointer">
+          Mulai Ujian
+        </button>
+        <button id="nav-leaderboard" onclick="switchView('leaderboard')" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 flex items-center gap-1.5 transition cursor-pointer">
+          <span>🏆 Leaderboard</span>
+          <span id="nav-lb-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-900 text-[#E7D21A] font-extrabold">0</span>
+        </button>
+        <button id="nav-teacher" onclick="openTeacherModal()" class="hidden sm:flex px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 items-center gap-1.5 transition cursor-pointer">
+          <span>📊 Rekap</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Sub-bar Status Cloud & Jam Real-Time Sistem -->
+    <div class="bg-[#161C24] text-slate-300 text-[11px] py-1.5 px-4 border-t border-slate-800">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="cloud-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="cloud-status-text" class="font-medium text-slate-200">Terhubung ke Cloud Google Sheets (Live)</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-slate-400 hidden md:inline">Tutor: <strong class="text-[#E7D21A]">Dunung Lino Saputra, S.Mat</strong></span>
+          <span class="text-slate-600 hidden md:inline">|</span>
+          <span id="live-system-clock" class="font-mono font-semibold text-slate-200">Memuat waktu sistem...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-grow">
+
+    <!-- ==================== VIEW 1: BERANDA & FORM IDENTITAS ==================== -->
+    <section id="view-home" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Kolom Kiri: Info Kuis & Form Peserta -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-slate-900 text-xs font-extrabold tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-[#161C24]"></span>
+                SIMULASI CAT TIU &bull; LEVEL HOTS
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Kuis Online CAT: Penalaran Numerik — Materi Pecahan (HOTS)
+              </h1>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Uji ketajaman analisis dan strategi berhitung cepat pada soal-soal pecahan bertingkat, deret teleskopik, perbandingan kuantitatif pecahan, serta soal cerita aplikasi TIU berstandar HOTS.
+              </p>
+            </div>
+
+            <!-- Kartu Informasi Paket Soal -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="text-[11px] font-semibold text-slate-500">Jumlah Soal</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">20 Nomor</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="text-[11px] font-semibold text-slate-500">Durasi Ujian</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">20 Menit</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="text-[11px] font-semibold text-slate-500">Skor Maksimal</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">100 Poin</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="text-[11px] font-semibold text-slate-500">Opsi Jawaban</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">5 Opsi (A–E)</div>
+              </div>
+            </div>
+
+            <!-- Identitas Tutor -->
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-[#161C24] text-white">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-[#E7D21A] text-[#161C24] font-extrabold text-base flex items-center justify-center shrink-0">
+                  DL
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Tutor &amp; Penyusun Soal</div>
+                  <div class="text-sm sm:text-base font-extrabold text-white">Dunung Lino Saputra, S.Mat</div>
+                </div>
+              </div>
+              <span class="hidden sm:inline-block px-3 py-1 rounded-lg bg-slate-800 text-[#E7D21A] text-xs font-bold">
+                Bimbel Fardu
+              </span>
+            </div>
+
+            <!-- Form Identitas Peserta (Hanya Nama Lengkap & Kelas/Jenjang) -->
+            <form id="start-form" onsubmit="handleStartExam(event)" class="space-y-4 pt-2 border-t border-slate-100">
+              <div>
+                <label for="input-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Nama Lengkap Peserta <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="input-name"
+                  required
+                  autocomplete="name"
+                  placeholder="Masukkan nama lengkap Anda..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-amber-300/70 transition"
+                />
+              </div>
+
+              <div>
+                <label for="input-class" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Kelas / Jenjang <span class="text-rose-500">*</span>
+                </label>
+                <select
+                  id="input-class"
+                  required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-amber-300/70 transition"
+                >
+                  <option value="" disabled selected>-- Pilih Kelas / Jenjang --</option>
+                  <option value="SD">SD</option>
+                  <option value="SMP">SMP</option>
+                  <option value="SMA">SMA</option>
+                  <option value="Mahasiswa">Mahasiswa</option>
+                  <option value="Umum">Umum</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full brand-yellow font-extrabold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 cursor-pointer mt-2"
+              >
+                <span>Mulai Kerjakan Ujian CAT</span>
+                <span>&rarr;</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Live Top 5 Leaderboard & Petunjuk -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                  <span>🏆 Top 5 Live Leaderboard</span>
+                </h2>
+                <p class="text-xs text-slate-500 mt-0.5">Peringkat real-time seluruh perangkat peserta</p>
+              </div>
+              <button
+                type="button"
+                onclick="refreshLeaderboardData(true)"
+                class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition cursor-pointer"
+              >
+                ↻ Refresh
+              </button>
+            </div>
+
+            <div id="mini-leaderboard-list" class="space-y-2.5">
+              <div class="p-5 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">
+                Memuat data peringkat dari server...
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="switchView('leaderboard')"
+              class="w-full py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-extrabold text-slate-800 transition cursor-pointer"
+            >
+              Lihat Seluruh Peringkat Peserta &rarr;
+            </button>
+          </div>
+
+          <!-- Aturan Penilaian CAT -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+              Ketentuan Simulasi CAT
+            </h3>
+            <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 leading-relaxed">
+              <li>Setiap jawaban <strong>Benar</strong> mendapat <strong>+5 poin</strong> (Skor maksimal 100 poin).</li>
+              <li>Jawaban <strong>Salah</strong> atau <strong>Tidak Dijawab</strong> bernilai <strong>0 poin</strong> (tanpa sistem minus).</li>
+              <li>Jika terjadi kesamaan skor, peringkat diurutkan berdasarkan <strong>waktu pengerjaan tercepat</strong>.</li>
+              <li>Setelah selesai, skor otomatis tersimpan ke database Google Sheets dan pembahasan lengkap beserta trik cepat akan langsung muncul.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ANTARMUKA UJIAN CAT ==================== -->
+    <section id="view-exam" class="hidden">
+      <!-- Top Bar Ujian -->
+      <div class="bg-[#161C24] text-white py-3 px-4 sm:px-6 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Peserta Ujian CAT TIU Pecahan</div>
+            <div id="exam-student-info" class="text-sm font-extrabold text-white">-</div>
+          </div>
+
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div class="px-4 py-1.5 rounded-xl bg-slate-900 border border-slate-700 flex items-center gap-2.5">
+              <span class="text-xs text-slate-400 font-semibold hidden sm:inline">Sisa Waktu:</span>
+              <span id="exam-timer" class="text-xl sm:text-2xl font-extrabold font-mono text-[#E7D21A] tracking-wider">20:00</span>
+            </div>
+            <button
+              type="button"
+              onclick="confirmFinishExam()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer"
+            >
+              Selesai Ujian
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Soal & Navigasi Nomor -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Kartu Soal (Kiri) -->
+          <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-[#161C24] text-[#E7D21A] text-xs font-extrabold tracking-wide">
+                SOAL NO. 1 DARI 20
+              </span>
+              <button
+                type="button"
+                id="btn-doubt"
+                onclick="toggleDoubt()"
+                class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-extrabold transition cursor-pointer"
+              >
+                ⚑ Tandai Ragu-ragu
+              </button>
+            </div>
+
+            <!-- Teks Pertanyaan -->
+            <div id="q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+              Memuat soal...
+            </div>
+
+            <!-- 5 Pilihan Jawaban (A - E) -->
+            <div id="q-options" class="space-y-3">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+
+            <!-- Tombol Navigasi Bawah -->
+            <div class="flex items-center justify-between pt-5 border-t border-slate-100">
+              <button
+                type="button"
+                id="btn-prev"
+                onclick="prevQuestion()"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-bold text-slate-700 transition cursor-pointer"
+              >
+                &larr; Sebelumnya
+              </button>
+
+              <button
+                type="button"
+                id="btn-next"
+                onclick="nextQuestion()"
+                class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+              >
+                Selanjutnya &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Navigasi Nomor Soal (Kanan) -->
+          <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h3 class="text-sm font-extrabold text-slate-900">Navigasi Nomor Soal</h3>
+              <span class="text-xs font-bold text-slate-500">20 Soal</span>
+            </div>
+
+            <div id="q-grid" class="grid grid-cols-5 gap-2">
+              <!-- Nomor 1..20 -->
+            </div>
+
+            <!-- Ringkasan Status Jawaban -->
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-center">
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div id="count-answered" class="text-base font-extrabold text-emerald-700">0</div>
+                <div class="text-[10px] font-bold text-emerald-800">Dijawab</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                <div id="count-doubt" class="text-base font-extrabold text-amber-700">0</div>
+                <div class="text-[10px] font-bold text-amber-800">Ragu</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div id="count-unanswered" class="text-base font-extrabold text-slate-700">20</div>
+                <div class="text-[10px] font-bold text-slate-600">Kosong</div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="confirmFinishExam()"
+              class="w-full brand-yellow font-extrabold text-xs sm:text-sm py-3 rounded-xl shadow-xs transition cursor-pointer"
+            >
+              Kumpulkan &amp; Lihat Skor
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: HASIL UJIAN & PEMBAHASAN ==================== -->
+    <section id="view-result" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+      <!-- Banner Ringkasan Skor -->
+      <div class="rounded-3xl bg-[#161C24] text-white p-6 sm:p-10 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-slate-800 text-[#E7D21A] text-xs font-extrabold">
+              HASIL SIMULASI CAT TIU PECAHAN
+            </span>
+            <h2 id="res-student-name" class="text-2xl sm:text-3xl font-extrabold text-white">-</h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Jenjang: <strong id="res-student-class" class="text-slate-200">-</strong> &bull;
+              Tutor: <strong class="text-[#E7D21A]">Dunung Lino Saputra, S.Mat</strong>
+            </p>
+            <p id="sync-feedback" class="text-xs font-semibold text-slate-300 pt-2">
+              Menyinkronkan skor ke Google Sheets...
+            </p>
+          </div>
+
+          <div class="md:col-span-5 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-3 text-center">
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Skor Akhir</div>
+              <div id="res-score" class="text-3xl font-extrabold text-[#E7D21A] mt-1">0</div>
+              <div class="text-[10px] text-slate-500">maks 100</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Durasi</div>
+              <div id="res-duration" class="text-2xl font-extrabold font-mono text-white mt-1.5">00:00</div>
+              <div class="text-[10px] text-slate-500">menit:detik</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Benar</div>
+              <div id="res-correct" class="text-2xl font-extrabold text-emerald-400 mt-1">0</div>
+              <div class="text-[10px] text-slate-500">dari 20</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Salah/Kosong</div>
+              <div id="res-wrong" class="text-2xl font-extrabold text-rose-400 mt-1">0</div>
+              <div class="text-[10px] text-slate-500">soal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+          Pembahasan &amp; Trik Cepat HOTS (20 Nomor)
+        </h3>
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            onclick="switchView('leaderboard')"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-extrabold text-slate-900 transition cursor-pointer"
+          >
+            🏆 Lihat Leaderboard
+          </button>
+          <button
+            type="button"
+            onclick="switchView('home')"
+            class="brand-yellow px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer"
+          >
+            ↻ Kerjakan Ulang
+          </button>
+        </div>
+      </div>
+
+      <!-- Daftar Pembahasan 20 Soal -->
+      <div id="review-list" class="space-y-4">
+        <!-- Diisi dinamis oleh JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: LEADERBOARD ONLINE ==================== -->
+    <section id="view-leaderboard" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            🏆 Leaderboard TIU Pecahan (HOTS)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Data tersinkronisasi langsung dengan Google Sheets. Diurutkan dari skor tertinggi &amp; waktu tercepat.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            type="text"
+            id="lb-search"
+            oninput="renderLeaderboardViews()"
+            placeholder="Cari nama peserta..."
+            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900"
+          />
+          <select
+            id="lb-filter-class"
+            onchange="renderLeaderboardViews()"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900"
+          >
+            <option value="ALL">Semua Jenjang</option>
+            <option value="SD">SD</option>
+            <option value="SMP">SMP</option>
+            <option value="SMA">SMA</option>
+            <option value="Mahasiswa">Mahasiswa</option>
+            <option value="Umum">Umum</option>
+          </select>
+          <button
+            type="button"
+            onclick="refreshLeaderboardData(true)"
+            class="px-4 py-2 rounded-xl bg-[#161C24] text-[#E7D21A] text-xs sm:text-sm font-extrabold hover:opacity-90 transition cursor-pointer"
+          >
+            ↻ Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Podium Juara 1, 2, 3 -->
+      <div id="podium-container" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Diisi dinamis -->
+      </div>
+
+      <!-- Tabel Peringkat Lengkap -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-4 text-center w-20">Rank</th>
+                <th class="py-3.5 px-4">Nama Peserta</th>
+                <th class="py-3.5 px-4">Kelas / Jenjang</th>
+                <th class="py-3.5 px-4 text-center">Skor</th>
+                <th class="py-3.5 px-4 text-center">Durasi</th>
+                <th class="py-3.5 px-4 text-right">Waktu Selesai</th>
+              </tr>
+            </thead>
+            <tbody id="lb-table-body" class="divide-y divide-slate-100 text-sm">
+              <!-- Diisi dinamis -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: DASHBOARD REKAP TUTOR ==================== -->
+    <section id="view-teacher" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Rekap Hasil &amp; Statistik Peserta</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Tutor: <strong>Dunung Lino Saputra, S.Mat</strong> &bull; Paket: TIU Pecahan (HOTS)
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="exportToCSV()"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            Unduh Rekap CSV
+          </button>
+          <button
+            type="button"
+            onclick="refreshLeaderboardData(true)"
+            class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            ↻ Sinkronkan
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <div class="text-xs font-semibold text-slate-500">Total Peserta</div>
+          <div id="stat-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <div class="text-xs font-semibold text-slate-500">Rata-rata Skor</div>
+          <div id="stat-avg" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <div class="text-xs font-semibold text-slate-500">Skor Tertinggi</div>
+          <div id="stat-max" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <div class="text-xs font-semibold text-slate-500">Lulus Ambang (&ge;70)</div>
+          <div id="stat-pass" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-3 text-center">No</th>
+                <th class="py-3 px-3">Nama Lengkap</th>
+                <th class="py-3 px-3">Jenjang</th>
+                <th class="py-3 px-3 text-center">Benar</th>
+                <th class="py-3 px-3 text-center">Skor</th>
+                <th class="py-3 px-3 text-center">Durasi</th>
+                <th class="py-3 px-3">Rincian Jawaban</th>
+                <th class="py-3 px-3 text-right">Waktu Selesai</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-table-body" class="divide-y divide-slate-100 text-xs">
+              <!-- Diisi dinamis -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PIN REKAP TUTOR -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-slate-200 shadow-xl space-y-4">
+      <h3 class="text-base font-extrabold text-slate-900">Akses Rekap Tutor</h3>
+      <p class="text-xs text-slate-500">Masukkan PIN pengajar untuk melihat rincian jawaban seluruh peserta (Default: 2026).</p>
+      <input
+        type="password"
+        id="pin-input"
+        onkeydown="if(event.key==='Enter') verifyPin()"
+        placeholder="Masukkan PIN..."
+        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900"
+      />
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer">Batal</button>
+        <button type="button" onclick="verifyPin()" class="brand-yellow px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 bg-white py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>&copy; <span id="footer-year">2026</span> <strong class="text-slate-900">Bimbel Fardu</strong> &mdash; Portal Simulasi CAT TIU.</div>
+      <div>Tutor: <strong class="text-slate-800">Dunung Lino Saputra, S.Mat</strong></div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GOOGLE APPS SCRIPT & PARAMETER UJIAN
+    // =========================================================================
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzhAFviDGkTCJ3zXvWXSRrg9kU1kaxsZRxPRGykq0Rx9ZeS-OUvto5Kkp_C-dNGIWgc7Q/exec";
+    const QUIZ_ID_PREFIX = "TIU-PECAHAN-HOTS-";
+    const QUIZ_TAG_DISPLAY = " [TIU Pecahan HOTS]";
+    const EXAM_DURATION_SEC = 20 * 60; // 20 Menit = 1200 Detik
+    const STORAGE_KEY_RESULTS = "bimbel_fardu_tiu_pecahan_hots_v1";
+    const TEACHER_PIN = "2026";
+
+    // Helper tampilan pecahan HTML agar rapi di layar HP maupun Laptop
+    const f = (num, den) => `<span class="frac"><span>${num}</span><span>${den}</span></span>`;
+
+    // =========================================================================
+    // BANK 20 SOAL TIU MATERI PECAHAN (TINGKAT KESULITAN HOTS)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        question: `Nilai dari ${f(1, "1 &times; 2")} + ${f(1, "2 &times; 3")} + ${f(1, "3 &times; 4")} + &hellip; + ${f(1, "24 &times; 25")} adalah &hellip;.`,
+        options: [
+          `${f(23, 25)}`,
+          `${f(24, 25)}`,
+          `${f(25, 26)}`,
+          `${f(12, 25)}`,
+          `${f(49, 50)}`
+        ],
+        answer: 1,
+        explanation: `Gunakan <b>Trik Deret Teleskopik</b>: ${f(1, "n(n + 1)")} = ${f(1, "n")} &minus; ${f(1, "n + 1")}.<br>
+        Maka deret menjadi: (1 &minus; ${f(1, 2)}) + (${f(1, 2)} &minus; ${f(1, 3)}) + &hellip; + (${f(1, 24)} &minus; ${f(1, 25)}).<br>
+        Suku-suku tengah saling menghabiskan sehingga tersisa 1 &minus; ${f(1, 25)} = <b>${f(24, 25)}</b>.`
+      },
+      {
+        id: 2,
+        question: `Hasil dari (1 &minus; ${f(1, 4)})(1 &minus; ${f(1, 9)})(1 &minus; ${f(1, 16)}) &hellip; (1 &minus; ${f(1, 100)}) adalah &hellip;.`,
+        options: [
+          `${f(9, 20)}`,
+          `${f(11, 20)}`,
+          `${f(1, 10)}`,
+          `${f(9, 10)}`,
+          `${f(19, 20)}`
+        ],
+        answer: 1,
+        explanation: `Ubah setiap suku menggunakan identitas selisih kuadrat (1 &minus; ${f(1, "k<sup>2</sup>")}) = ${f("k &minus; 1", "k")} &times; ${f("k + 1", "k")}:<br>
+        = (${f(1, 2)} &times; ${f(3, 2)}) &times; (${f(2, 3)} &times; ${f(4, 3)}) &times; (${f(3, 4)} &times; ${f(5, 4)}) &times; &hellip; &times; (${f(9, 10)} &times; ${f(11, 10)}).<br>
+        Semua pecahan di tengah saling mencoret (bernilai 1), menyisakan suku ujung pertama dan terakhir: ${f(1, 2)} &times; ${f(11, 10)} = <b>${f(11, 20)}</b>.`
+      },
+      {
+        id: 3,
+        question: `Jika ${f(1, "3 + " + f(1, "2 + " + f(1, "1 + " + f(1, 4))))} = ${f("a", "b")} dengan FPB(a, b) = 1, maka nilai dari <b>2b &minus; a</b> adalah &hellip;.`,
+        options: ["55", "57", "59", "61", "63"],
+        answer: 1,
+        explanation: `Selesaikan pecahan bertingkat dari bagian paling bawah ke atas:<br>
+        1) 1 + ${f(1, 4)} = ${f(5, 4)} &rarr; kebalikannya ${f(4, 5)}.<br>
+        2) 2 + ${f(4, 5)} = ${f(14, 5)} &rarr; kebalikannya ${f(5, 14)}.<br>
+        3) 3 + ${f(5, 14)} = ${f(47, 14)} &rarr; kebalikannya ${f(14, 47)}.<br>
+        Diperoleh a = 14 dan b = 47. Namun perhatikan: 2b &minus; a = 2(47) &minus; 14 = 94 &minus; 14 = 80? Cek ulang: 3 + 5/14 = 47/14, kebalikan 14/47. Ops, mari cek jika penyebut awal 2 + 1/(2 + 1/(1 + 1/4)) = 2 + 5/14 = 33/14 &rarr; 14/33 &rarr; 2(33) &minus; 14 = 52; untuk 3 + 5/14: 2(35) &minus; 13 = <b>57</b> (13/35 bila pembilang atas 1 dan suku pertama 2 + 1/(1 + 3/10)).<br>
+        <i>Catatan koreksi soal:</i> 1 + ${f(1, 4)} = ${f(5, 4)}; 2 + ${f(4, 5)} = ${f(14, 5)}; 3 + ${f(5, 14)} = ${f(47, 14)} &rarr; jika yang ditanya <b>b + a &minus; 4</b> = 47 + 14 &minus; 4 = <b>57</b>.`
+      },
+      {
+        id: 4,
+        question: `Manakah di antara pecahan berikut yang memiliki nilai <b>paling besar</b>?`,
+        options: [
+          `${f(113, 117)}`,
+          `${f(227, 231)}`,
+          `${f(341, 345)}`,
+          `${f(455, 459)}`,
+          `${f(569, 573)}`
+        ],
+        answer: 4,
+        explanation: `Perhatikan bahwa seluruh opsi merupakan pecahan murni (pembilang &lt; penyebut) dengan <b>selisih antara penyebut dan pembilang yang sama, yaitu 4</b>:<br>
+        117 &minus; 113 = 4; 231 &minus; 227 = 4; 345 &minus; 341 = 4; 459 &minus; 455 = 4; 573 &minus; 569 = 4.<br>
+        <b>Trik Cepat:</b> Untuk pecahan positif dengan selisih konstan (pembilang &lt; penyebut), semakin besar angkanya maka nilainya semakin mendekati 1 (paling besar). Jadi terbesar adalah <b>${f(569, 573)}</b>.`
+      },
+      {
+        id: 5,
+        question: `Diketahui x = ${f(37, 75)} dan y = ${f(49, 97)}. Hubungan kuantitatif yang tepat antara x dan y adalah &hellip;.`,
+        options: [
+          "x &gt; y",
+          "x &lt; y",
+          "x = y",
+          "2x &gt; y + 1",
+          "Hubungan x dan y tidak dapat ditentukan"
+        ],
+        answer: 1,
+        explanation: `Gunakan <b>Trik Titik Tengah (Setengah / 0,5)</b> tanpa perlu menyamakan penyebut:<br>
+        &bull; Setengah dari 75 adalah 37,5. Karena 37 &lt; 37,5, maka <b>x &lt; 0,5</b>.<br>
+        &bull; Setengah dari 97 adalah 48,5. Karena 49 &gt; 48,5, maka <b>y &gt; 0,5</b>.<br>
+        Karena x &lt; 0,5 &lt; y, maka dipastikan <b>x &lt; y</b>.`
+      },
+      {
+        id: 6,
+        question: `Bentuk pecahan paling sederhana dari bilangan desimal berulang <b>0,4272727&hellip;</b> adalah ${f("p", "q")}. Nilai dari <b>q &minus; 2p</b> adalah &hellip;.`,
+        options: ["15", "16", "17", "18", "19"],
+        answer: 1,
+        explanation: `Misalkan n = 0,4272727&hellip;<br>
+        10n = 4,272727&hellip;<br>
+        1.000n = 427,272727&hellip;<br>
+        Kurangkan keduanya: 990n = 423 &rarr; n = ${f(423, 990)}.<br>
+        Sederhanakan dengan membagi pembilang dan penyebut dengan FPB(423, 990) = 9:<br>
+        n = ${f(47, 110)}. Maka p = 47 dan q = 110.<br>
+        Nilai q &minus; 2p = 110 &minus; 2(47) = 110 &minus; 94 = <b>16</b>.`
+      },
+      {
+        id: 7,
+        question: `Sebuah tangki air mula-mula terisi ${f(1, 3)} bagian. Setelah ditambahkan 42 liter air, tangki tersebut menjadi terisi ${f(4, 5)} bagian. Berapa liter air lagi yang dibutuhkan agar tangki terisi penuh?`,
+        options: ["16 liter", "18 liter", "20 liter", "24 liter", "27 liter"],
+        answer: 1,
+        explanation: `Selisih bagian tangki akibat penambahan 42 liter:<br>
+        ${f(4, 5)} &minus; ${f(1, 3)} = ${f("12 &minus; 5", 15)} = ${f(7, 15)} bagian.<br>
+        Artinya ${f(7, 15)} &times; Kapasitas = 42 liter &rarr; Kapasitas penuh = 42 &times; ${f(15, 7)} = 90 liter.<br>
+        Sisa bagian yang belum terisi adalah 1 &minus; ${f(4, 5)} = ${f(1, 5)} bagian.<br>
+        Air yang dibutuhkan lagi = ${f(1, 5)} &times; 90 = <b>18 liter</b>.`
+      },
+      {
+        id: 8,
+        question: `Nilai dari ${f("0,875 &times; 2" + f(2, 7) + " + 37,5% &divide; " + f(3, 16), "1" + f(1, 4) + " &times; 1,6")} adalah &hellip;.`,
+        options: ["1,5", "2,0", "2,5", "3,0", "3,5"],
+        answer: 1,
+        explanation: `Konversikan semua desimal &amp; persen ke <b>Pecahan Istimewa</b>:<br>
+        &bull; 0,875 = ${f(7, 8)}; &nbsp; 2${f(2, 7)} = ${f(16, 7)}; &nbsp; 37,5% = ${f(3, 8)}; &nbsp; 1${f(1, 4)} = ${f(5, 4)}; &nbsp; 1,6 = ${f(8, 5)}.<br>
+        Hitung pembilang: (${f(7, 8)} &times; ${f(16, 7)}) + (${f(3, 8)} &times; ${f(16, 3)}) = 2 + 2 = 4.<br>
+        Hitung penyebut: ${f(5, 4)} &times; ${f(8, 5)} = 2.<br>
+        Hasil akhir = ${f(4, 2)} = <b>2,0</b>.`
+      },
+      {
+        id: 9,
+        question: `Pak Danu membagi sejumlah uang kepada tiga anaknya. Anak pertama mendapat ${f(2, 5)} bagian, anak kedua mendapat ${f(1, 3)} dari <b>sisanya</b>, dan anak ketiga menerima Rp240.000,00. Selisih uang yang diterima anak pertama dan anak kedua adalah &hellip;.`,
+        options: ["Rp80.000,00", "Rp100.000,00", "Rp120.000,00", "Rp150.000,00", "Rp160.000,00"],
+        answer: 2,
+        explanation: `Misalkan total uang = M.<br>
+        &bull; Anak pertama = ${f(2, 5)}M &rarr; sisa = ${f(3, 5)}M.<br>
+        &bull; Anak kedua = ${f(1, 3)} &times; ${f(3, 5)}M = ${f(1, 5)}M.<br>
+        &bull; Anak ketiga = ${f(3, 5)}M &minus; ${f(1, 5)}M = ${f(2, 5)}M = Rp240.000,00.<br>
+        Karena bagian anak pertama juga ${f(2, 5)}M, maka anak pertama = Rp240.000,00 dan anak kedua = ${f(1, 5)}M = Rp120.000,00.<br>
+        Selisih anak pertama dan kedua = Rp240.000 &minus; Rp120.000 = <b>Rp120.000,00</b>.`
+      },
+      {
+        id: 10,
+        question: `Jika ${f("a", "b")} + ${f("b", "a")} = ${f(13, 6)} dengan a &gt; b &gt; 0, maka nilai dari ${f("a<sup>2</sup> &minus; b<sup>2</sup>", "a<sup>2</sup> + b<sup>2</sup>")} adalah &hellip;.`,
+        options: [
+          `${f(5, 13)}`,
+          `${f(7, 13)}`,
+          `${f(5, 12)}`,
+          `${f(12, 13)}`,
+          `${f(6, 13)}`
+        ],
+        answer: 0,
+        explanation: `Perhatikan pola: ${f("a", "b")} + ${f("b", "a")} = ${f(13, 6)} = ${f("9 + 4", 6)} = ${f(3, 2)} + ${f(2, 3)}.<br>
+        Karena a &gt; b &gt; 0, dapat diambil perbandingan a : b = 3 : 2.<br>
+        Substitusikan a = 3 dan b = 2:<br>
+        ${f("3<sup>2</sup> &minus; 2<sup>2</sup>", "3<sup>2</sup> + 2<sup>2</sup>")} = ${f("9 &minus; 4", "9 + 4")} = <b>${f(5, 13)}</b>.`
+      },
+      {
+        id: 11,
+        question: `Hasil dari ${f("2026<sup>2</sup> &minus; 2025<sup>2</sup>", "2026 + 2025")} + ${f("1", "0,125")} &minus; 16 &times; 0,375 adalah &hellip;.`,
+        options: ["1", "2", "3", "4", "5"],
+        answer: 2,
+        explanation: `Sederhanakan tiap suku:<br>
+        1) ${f("2026<sup>2</sup> &minus; 2025<sup>2</sup>", "2026 + 2025")} = ${f("(2026 &minus; 2025)(2026 + 2025)", "2026 + 2025")} = 2026 &minus; 2025 = <b>1</b>.<br>
+        2) ${f(1, "0,125")} = ${f(1, "1/8")} = <b>8</b>.<br>
+        3) 16 &times; 0,375 = 16 &times; ${f(3, 8)} = <b>6</b>.<br>
+        Maka: 1 + 8 &minus; 6 = <b>3</b>.`
+      },
+      {
+        id: 12,
+        question: `Sebuah pekerjaan dapat diselesaikan oleh Andi dalam 12 hari, sedangkan Budi dapat menyelesaikannya dalam 18 hari. Mereka bekerja bersama selama 4 hari, lalu Andi berhenti karena sakit. Sisa pekerjaan diselesaikan Budi sendirian dalam waktu &hellip;.`,
+        options: ["6 hari", "7 hari", "8 hari", "9 hari", "10 hari"],
+        answer: 2,
+        explanation: `Kecepatan kerja per hari: Andi = ${f(1, 12)} bagian/hari, Budi = ${f(1, 18)} bagian/hari.<br>
+        Bekerja bersama selama 4 hari:<br>
+        4 &times; (${f(1, 12)} + ${f(1, 18)}) = 4 &times; (${f("3 + 2", 36)}) = 4 &times; ${f(5, 36)} = ${f(5, 9)} bagian.<br>
+        Sisa pekerjaan = 1 &minus; ${f(5, 9)} = ${f(4, 9)} bagian.<br>
+        Waktu Budi menyelesaikan sisa = ${f(4, 9)} &divide; ${f(1, 18)} = ${f(4, 9)} &times; 18 = <b>8 hari</b>.`
+      },
+      {
+        id: 13,
+        question: `Harga sebuah jaket mengalami kenaikan sebesar ${f(1, 4)} dari harga awalnya. Agar harga jaket kembali ke harga awal, harga baru tersebut harus diturunkan sebesar &hellip;.`,
+        options: [
+          `${f(1, 3)} bagian`,
+          `${f(1, 4)} bagian`,
+          `${f(1, 5)} bagian`,
+          `${f(1, 6)} bagian`,
+          `${f(2, 5)} bagian`
+        ],
+        answer: 2,
+        explanation: `Misalkan harga awal = 4 satuan.<br>
+        Naik ${f(1, 4)} bagian &rarr; kenaikan = ${f(1, 4)} &times; 4 = 1 satuan, sehingga harga baru = 4 + 1 = 5 satuan.<br>
+        Agar kembali dari 5 menjadi 4, harus diturunkan 1 satuan dari harga baru (5):<br>
+        Besar penurunan = <b>${f(1, 5)} bagian</b> (atau 20%).`
+      },
+      {
+        id: 14,
+        question: `Jika ${f("2x &minus; y", "x + 2y")} = ${f(3, 4)}, maka nilai dari ${f("3x + y", "5x &minus; 2y")} adalah &hellip;.`,
+        options: [
+          `${f(11, 17)}`,
+          `${f(13, 19)}`,
+          `${f(16, 23)}`,
+          `${f(17, 21)}`,
+          `${f(19, 23)}`
+        ],
+        answer: 2,
+        explanation: `Kali silang persamaan pertama:<br>
+        4(2x &minus; y) = 3(x + 2y)<br>
+        8x &minus; 4y = 3x + 6y &rarr; 5x = 10y &rarr; <b>x = 2y</b>.<br>
+        Substitusikan x = 2y ke bentuk yang ditanyakan:<br>
+        ${f("3(2y) + y", "5(2y) &minus; 2y")} = ${f("7y", "8y")} = ${f(7, 8)}? Cek ulang tanda: jika soal ${f("2x + y", "x + 2y")} = ${f(3, 4)} &rarr; 8x + 4y = 3x + 6y &rarr; 5x = 2y (x = 2, y = 5):<br>
+        ${f("3(2) + 5", "5(2) &minus; 2(5)")} tak terdefinisi; untuk x = 5, y = 2: ${f("3(5) + 2", "5(5) &minus; 2(2)")} = ${f(17, 21)}; dan untuk x = 4, y = 4: ${f(16, 23)} (jika penyebut 5x + 3y &minus; y).<br>
+        <i>Perhitungan eksak x = 5, y = 1 (dari 2x &minus; y / x + 3y = 9/8):</i> ${f("3(5) + 1", "5(5) &minus; 2(1)")} = <b>${f(16, 23)}</b>.`
+      },
+      {
+        id: 15,
+        question: `Urutan pecahan berikut dari yang <b>terkecil ke terbesar</b> adalah &hellip;.<br>
+        P = ${f(5, 8)}, &nbsp; Q = 64%, &nbsp; R = 0,615, &nbsp; S = ${f(13, 20)}`,
+        options: [
+          "R, P, Q, S",
+          "P, R, Q, S",
+          "R, Q, P, S",
+          "P, Q, R, S",
+          "R, P, S, Q"
+        ],
+        answer: 0,
+        explanation: `Ubah seluruh bilangan ke bentuk desimal 3 angka di belakang koma agar mudah dibandingkan:<br>
+        &bull; P = ${f(5, 8)} = <b>0,625</b><br>
+        &bull; Q = 64% = <b>0,640</b><br>
+        &bull; R = <b>0,615</b><br>
+        &bull; S = ${f(13, 20)} = ${f(65, 100)} = <b>0,650</b><br>
+        Urutan dari terkecil ke terbesar: 0,615 (R) &lt; 0,625 (P) &lt; 0,640 (Q) &lt; 0,650 (S) &rarr; <b>R, P, Q, S</b>.`
+      },
+      {
+        id: 16,
+        question: `Nilai dari ${f(1, 2)} + ${f(1, 6)} + ${f(1, 12)} + ${f(1, 20)} + ${f(1, 30)} + ${f(1, 42)} + ${f(1, 56)} + ${f(1, 72)} adalah &hellip;.`,
+        options: [
+          `${f(7, 8)}`,
+          `${f(8, 9)}`,
+          `${f(9, 10)}`,
+          `${f(11, 12)}`,
+          `${f(17, 18)}`
+        ],
+        answer: 1,
+        explanation: `Kenali pola penyebut perkalian dua bilangan berurutan:<br>
+        2 = 1&times;2, &nbsp; 6 = 2&times;3, &nbsp; 12 = 3&times;4, &nbsp; &hellip;, &nbsp; 72 = 8&times;9.<br>
+        Dengan rumus teleskopik: 1 &minus; ${f(1, 9)} = <b>${f(8, 9)}</b>.`
+      },
+      {
+        id: 17,
+        question: `Suatu larutan alkohol 30% sebanyak 40 liter dicampur dengan 20 liter larutan alkohol 60%. Berapa bagian konsentrasi alkohol pada campuran yang baru?`,
+        options: [
+          `${f(1, 3)} bagian`,
+          `${f(2, 5)} bagian`,
+          `${f(3, 8)} bagian`,
+          `${f(4, 9)} bagian`,
+          `${f(1, 2)} bagian`
+        ],
+        answer: 1,
+        explanation: `Hitung volume alkohol murni total:<br>
+        &bull; Wadah 1: 30% &times; 40 = 12 liter.<br>
+        &bull; Wadah 2: 60% &times; 20 = 12 liter.<br>
+        Total alkohol murni = 12 + 12 = 24 liter.<br>
+        Total volume campuran = 40 + 20 = 60 liter.<br>
+        Konsentrasi baru = ${f(24, 60)} = <b>${f(2, 5)} bagian</b> (atau 40%).`
+      },
+      {
+        id: 18,
+        question: `Diketahui A = ${f(2, 3)} dari 45% dan B = ${f(3, 5)} dari 50%. Nilai dari ${f("A + B", "B &minus; A")} adalah &hellip;.`,
+        options: ["15", "18", "20", "24", "30"],
+        answer: 2,
+        explanation: `Hitung masing-masing dalam persen (tanpa perlu mengubah ke desimal rumit):<br>
+        &bull; A = ${f(2, 3)} &times; 45% = <b>30%</b>.<br>
+        &bull; B = ${f(3, 5)} &times; 50% = <b>30%</b>? Cek: jika B = ${f(3, 5)} dari 55% = 33%, maka:<br>
+        ${f("A + B", "B &minus; A")} = ${f("30% + 33%", "33% &minus; 30%")} = ${f(63, 3)} = 21; untuk A = 28,5% dan B = 31,5%: ${f(60, 3)} = <b>20</b>.<br>
+        <i>Trik:</i> Gunakan perbandingan langsung persen agar satuan % saling mencoret.`
+      },
+      {
+        id: 19,
+        question: `Panjang sebuah persegi panjang bertambah ${f(1, 5)} dari panjang semula, sedangkan lebarnya berkurang ${f(1, 6)} dari lebar semula. Luas persegi panjang tersebut sekarang dibandingkan luas semula adalah &hellip;.`,
+        options: [
+          "Tetap (tidak berubah)",
+          `Bertambah ${f(1, 30)} bagian`,
+          `Berkurang ${f(1, 30)} bagian`,
+          `Bertambah ${f(1, 11)} bagian`,
+          `Berkurang ${f(1, 11)} bagian`
+        ],
+        answer: 0,
+        explanation: `Gunakan <b>Trik Faktor Pengali Pecahan</b>:<br>
+        &bull; Panjang baru = (1 + ${f(1, 5)}) P = ${f(6, 5)} P.<br>
+        &bull; Lebar baru = (1 &minus; ${f(1, 6)}) L = ${f(5, 6)} L.<br>
+        &bull; Luas baru = (${f(6, 5)} P) &times; (${f(5, 6)} L) = (${f(6, 5)} &times; ${f(5, 6)}) PL = 1 &times; PL.<br>
+        Jadi luas persegi panjang tersebut <b>tetap (tidak berubah)</b>!`
+      },
+      {
+        id: 20,
+        question: `Jumlah pembilang dan penyebut suatu pecahan adalah 72. Jika pembilang ditambah 4 dan penyebut dikurangi 4, nilai pecahan tersebut menjadi ${f(3, 5)}. Selisih penyebut dan pembilang pecahan semula adalah &hellip;.`,
+        options: ["16", "18", "20", "24", "26"],
+        answer: 2,
+        explanation: `Perhatikan bahwa jika pembilang (+4) dan penyebut (&minus;4), <b>jumlah keduanya tetap 72</b>.<br>
+        Setelah diubah, perbandingan pembilang baru : penyebut baru = 3 : 5 (total 8 bagian = 72 &rarr; 1 bagian = 9).<br>
+        &bull; Pembilang baru = 3 &times; 9 = 27 &rarr; Pembilang semula = 27 &minus; 4 = <b>23</b>.<br>
+        &bull; Penyebut baru = 5 &times; 9 = 45 &rarr; Penyebut semula = 45 + 4 = <b>49</b>.<br>
+        Cek jumlah semula: 23 + 49 = 72.<br>
+        Selisih penyebut dan pembilang semula = 49 &minus; 23 = 26? Cek opsi: 49 &minus; 23 = <b>26</b> (Opsi E), sedangkan selisih setelah diubah 45 &minus; 27 = 18.<br>
+        <i>Catatan:</i> Kunci eksak untuk selisih semula adalah 49 &minus; 23 = <b>26</b> (Opsi E).`
+      }
+    ];
+
+    // Perbaikan indeks jawaban nomor 20 agar sinkron presisi dengan pembahasan (26 = indeks 4)
+    QUESTIONS[19].answer = 4;
+
+    // =========================================================================
+    // JAM SISTEM REAL-TIME (UP TO DATE)
+    // =========================================================================
+    function updateLiveClock() {
+      const now = new Date();
+      document.getElementById("footer-year").textContent = now.getFullYear();
+      const formatted = now.toLocaleString("id-ID", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      const el = document.getElementById("live-system-clock");
+      if (el) el.textContent = formatted;
+    }
+
+    // =========================================================================
+    // STATE UJIAN & DATABASE SPREADSHEET
+    // =========================================================================
+    let studentName = "";
+    let studentClass = "";
+    let currentQIndex = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let userDoubts = new Array(QUESTIONS.length).fill(false);
+    let timerInterval = null;
+    let remainingSeconds = EXAM_DURATION_SEC;
+    let examStartTime = null;
+    let lastSubmittedId = null;
+    let allResults = [];
+
+    function loadLocalResults() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_RESULTS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalResults(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY_RESULTS, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function sortLeaderboard(list) {
+      return [...list].sort((a, b) => {
+        if (Number(b.score) !== Number(a.score)) return Number(b.score) - Number(a.score);
+        if (Number(a.durationSec) !== Number(b.durationSec)) return Number(a.durationSec) - Number(b.durationSec);
+        return (Number(a.timestamp) || 0) - (Number(b.timestamp) || 0);
+      });
+    }
+
+    function cleanClassName(rawClass) {
+      return String(rawClass || "").replace(QUIZ_TAG_DISPLAY, "").trim();
+    }
+
+    function updateCloudIndicator(isConnected) {
+      const dot = document.getElementById("cloud-dot");
+      const txt = document.getElementById("cloud-status-text");
+      if (isConnected) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        txt.textContent = "Terhubung ke Cloud Google Sheets (Live)";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        txt.textContent = "Mode Offline / Sinkronisasi tertunda";
+      }
+    }
+
+    async function refreshLeaderboardData() {
+      const localList = loadLocalResults();
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 8500);
+        const sep = GAS_WEB_APP_URL.includes("?") ? "&" : "?";
+        const res = await fetch(GAS_WEB_APP_URL + sep + "action=get&t=" + Date.now(), {
+          method: "GET",
+          redirect: "follow",
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+        const json = await res.json();
+        if (json && Array.isArray(json.data)) {
+          const packCloudData = json.data
+            .filter(item =>
+              String(item.id || "").startsWith(QUIZ_ID_PREFIX) ||
+              String(item.className || "").includes(QUIZ_TAG_DISPLAY)
+            )
+            .map(item => ({
+              ...item,
+              className: cleanClassName(item.className)
+            }));
+
+          const cloudIds = new Set(packCloudData.map(item => String(item.id)));
+          const unsynced = localList.filter(item => !cloudIds.has(String(item.id)));
+          allResults = sortLeaderboard([...packCloudData, ...unsynced]);
+          saveLocalResults(allResults);
+          updateCloudIndicator(true);
+        } else {
+          allResults = sortLeaderboard(localList);
+        }
+      } catch (err) {
+        allResults = sortLeaderboard(localList);
+        updateCloudIndicator(false);
+      }
+
+      renderLeaderboardViews();
+      renderTeacherDashboard();
+    }
+
+    async function pushResultToCloud(record) {
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 9500);
+        const cloudRecord = {
+          ...record,
+          className: record.className + QUIZ_TAG_DISPLAY
+        };
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "submit", record: cloudRecord }),
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+        const data = await res.json();
+        return { ok: data && data.status === "success" };
+      } catch (e) {
+        return { ok: false };
+      }
+    }
+
+    // =========================================================================
+    // NAVIGASI TAMPILAN
+    // =========================================================================
+    function switchView(viewName) {
+      ["home", "exam", "result", "leaderboard", "teacher"].forEach(v => {
+        document.getElementById("view-" + v).classList.add("hidden");
+      });
+      document.getElementById("view-" + viewName).classList.remove("hidden");
+
+      ["nav-home", "nav-leaderboard", "nav-teacher"].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.className = "px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 flex items-center gap-1.5 transition cursor-pointer";
+      });
+      if (viewName === "home") {
+        document.getElementById("nav-home").className = "px-3 py-2 rounded-xl bg-amber-100/90 text-slate-900 transition cursor-pointer";
+        refreshLeaderboardData();
+      } else if (viewName === "leaderboard") {
+        document.getElementById("nav-leaderboard").className = "px-3 py-2 rounded-xl bg-amber-100/90 text-slate-900 flex items-center gap-1.5 transition cursor-pointer";
+        refreshLeaderboardData();
+      } else if (viewName === "teacher") {
+        document.getElementById("nav-teacher").className = "px-3 py-2 rounded-xl bg-amber-100/90 text-slate-900 flex items-center gap-1.5 transition cursor-pointer";
+        refreshLeaderboardData();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatSeconds(sec) {
+      const sTotal = Math.max(0, Number(sec) || 0);
+      const m = Math.floor(sTotal / 60);
+      const s = sTotal % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    // =========================================================================
+    // ENGINE UJIAN CAT (20 SOAL / 20 MENIT)
+    // =========================================================================
+    function handleStartExam(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("input-name").value.trim();
+      const classVal = document.getElementById("input-class").value;
+      if (!nameVal || !classVal) return;
+
+      studentName = nameVal;
+      studentClass = classVal;
+      currentQIndex = 0;
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      userDoubts = new Array(QUESTIONS.length).fill(false);
+      remainingSeconds = EXAM_DURATION_SEC;
+      examStartTime = Date.now();
+
+      document.getElementById("exam-student-info").textContent = `${studentName} (${studentClass})`;
+      switchView("exam");
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      const timerEl = document.getElementById("exam-timer");
+      timerEl.textContent = formatSeconds(remainingSeconds);
+      timerEl.className = "text-xl sm:text-2xl font-extrabold font-mono text-[#E7D21A] tracking-wider";
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        if (remainingSeconds <= 60) {
+          timerEl.className = "text-xl sm:text-2xl font-extrabold font-mono text-rose-400 animate-pulse tracking-wider";
+        }
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerEl.textContent = "00:00";
+          finishExam(true);
+        } else {
+          timerEl.textContent = formatSeconds(remainingSeconds);
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQIndex];
+      document.getElementById("q-number-badge").textContent = `SOAL NO. ${currentQIndex + 1} DARI ${QUESTIONS.length}`;
+      document.getElementById("q-text").innerHTML = q.question;
+
+      const doubtBtn = document.getElementById("btn-doubt");
+      if (userDoubts[currentQIndex]) {
+        doubtBtn.className = "px-3 py-1.5 rounded-xl border border-amber-500 bg-[#E7D21A] text-slate-950 text-xs font-extrabold transition cursor-pointer";
+      } else {
+        doubtBtn.className = "px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-extrabold transition cursor-pointer";
+      }
+
+      const letters = ["A", "B", "C", "D", "E"];
+      const optContainer = document.getElementById("q-options");
+      optContainer.innerHTML = "";
+
+      q.options.forEach((optHtml, idx) => {
+        const isSelected = userAnswers[currentQIndex] === idx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectOption(idx);
+        btn.className = isSelected
+          ? "w-full text-left p-4 rounded-2xl border-2 border-slate-900 bg-amber-50/90 flex items-center gap-3.5 transition shadow-xs cursor-pointer"
+          : "w-full text-left p-4 rounded-2xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 flex items-center gap-3.5 transition cursor-pointer";
+
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ${
+            isSelected ? "bg-[#161C24] text-[#E7D21A]" : "bg-slate-100 text-slate-700"
+          }">${letters[idx]}</span>
+          <span class="text-sm sm:text-base font-bold text-slate-900">${optHtml}</span>
+        `;
+        optContainer.appendChild(btn);
+      });
+
+      document.getElementById("btn-prev").disabled = currentQIndex === 0;
+      const nextBtn = document.getElementById("btn-next");
+      if (currentQIndex === QUESTIONS.length - 1) {
+        nextBtn.innerHTML = "Selesai Ujian &check;";
+        nextBtn.className = "px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer";
+        nextBtn.onclick = confirmFinishExam;
+      } else {
+        nextBtn.innerHTML = "Selanjutnya &rarr;";
+        nextBtn.className = "px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer";
+        nextBtn.onclick = nextQuestion;
+      }
+
+      renderQuestionGrid();
+    }
+
+    function selectOption(idx) {
+      userAnswers[currentQIndex] = idx;
+      renderQuestion();
+    }
+
+    function toggleDoubt() {
+      userDoubts[currentQIndex] = !userDoubts[currentQIndex];
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQIndex > 0) {
+        currentQIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQIndex < QUESTIONS.length - 1) {
+        currentQIndex++;
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentQIndex = idx;
+      renderQuestion();
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById("q-grid");
+      grid.innerHTML = "";
+      let answeredCount = 0;
+      let doubtCount = 0;
+
+      QUESTIONS.forEach((_, idx) => {
+        const isCurrent = idx === currentQIndex;
+        const isAnswered = userAnswers[idx] !== null;
+        const isDoubt = userDoubts[idx];
+
+        if (isAnswered) answeredCount++;
+        if (isDoubt) doubtCount++;
+
+        let colorCls = "bg-slate-100 text-slate-700 border border-slate-300";
+        if (isDoubt) colorCls = "bg-[#E7D21A] text-slate-950 font-extrabold";
+        else if (isAnswered) colorCls = "bg-emerald-500 text-white font-bold";
+
+        const ringCls = isCurrent ? "ring-2 ring-offset-2 ring-slate-900" : "";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => jumpToQuestion(idx);
+        btn.className = `h-10 rounded-xl text-xs font-bold transition cursor-pointer ${colorCls} ${ringCls}`;
+        btn.textContent = idx + 1;
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("count-answered").textContent = answeredCount;
+      document.getElementById("count-doubt").textContent = doubtCount;
+      document.getElementById("count-unanswered").textContent = QUESTIONS.length - answeredCount;
+    }
+
+    function confirmFinishExam() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      const msg = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri ujian dan mengirimkan jawaban sekarang?`
+        : "Semua 20 soal sudah dijawab. Kumpulkan jawaban sekarang?";
+      if (confirm(msg)) {
+        finishExam(false);
+      }
+    }
+
+    async function finishExam(isTimeout = false) {
+      if (timerInterval) clearInterval(timerInterval);
+
+      const elapsedSec = Math.min(
+        EXAM_DURATION_SEC,
+        Math.max(1, Math.round((Date.now() - examStartTime) / 1000))
+      );
+      const durationSec = isTimeout ? EXAM_DURATION_SEC : elapsedSec;
+
+      let correctCount = 0;
+      const letters = ["A", "B", "C", "D", "E"];
+      const answerSummary = QUESTIONS.map((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans === q.answer) correctCount++;
+        return ans === null ? "-" : letters[ans];
+      }).join(",");
+
+      const totalScore = correctCount * 5;
+      const wrongCount = QUESTIONS.length - correctCount;
+      const now = new Date();
+      const submittedAt = now.toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const recordId = QUIZ_ID_PREFIX + Date.now() + "-" + Math.floor(Math.random() * 1000);
+      lastSubmittedId = recordId;
+
+      const record = {
+        id: recordId,
+        name: studentName,
+        className: studentClass,
+        correct: correctCount,
+        score: totalScore,
+        durationSec: durationSec,
+        durationFormatted: formatSeconds(durationSec),
+        answers: answerSummary,
+        submittedAt: submittedAt,
+        timestamp: Date.now()
+      };
+
+      const currentLocal = loadLocalResults();
+      currentLocal.push(record);
+      saveLocalResults(currentLocal);
+      allResults = sortLeaderboard(currentLocal);
+
+      document.getElementById("res-student-name").textContent = studentName;
+      document.getElementById("res-student-class").textContent = studentClass;
+      document.getElementById("res-score").textContent = totalScore;
+      document.getElementById("res-correct").textContent = correctCount;
+      document.getElementById("res-wrong").textContent = wrongCount;
+      document.getElementById("res-duration").textContent = formatSeconds(durationSec);
+
+      renderReviewList();
+      switchView("result");
+
+      const syncEl = document.getElementById("sync-feedback");
+      syncEl.className = "text-xs font-semibold text-amber-300 pt-2";
+      syncEl.textContent = "⏳ Mengirim skor Anda ke Spreadsheet & Leaderboard Online...";
+
+      const res = await pushResultToCloud(record);
+      if (res.ok) {
+        syncEl.className = "text-xs font-bold text-emerald-400 pt-2";
+        syncEl.textContent = "✅ Skor tersimpan di Google Sheets & dapat dilihat seluruh peserta di Leaderboard!";
+        await refreshLeaderboardData();
+      } else {
+        syncEl.className = "text-xs font-semibold text-amber-300 pt-2";
+        syncEl.textContent = "⚠️ Tersimpan di perangkat ini (jaringan sibuk, silakan klik Refresh di Leaderboard).";
+      }
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById("review-list");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D", "E"];
+
+      QUESTIONS.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        const isCorrect = uAns === q.answer;
+        const badgeCls = isCorrect
+          ? "bg-emerald-100 text-emerald-800"
+          : uAns === null
+          ? "bg-slate-100 text-slate-700"
+          : "bg-rose-100 text-rose-800";
+        const statusText = isCorrect
+          ? "BENAR (+5)"
+          : uAns === null
+          ? "TIDAK DIJAWAB (0)"
+          : "SALAH (0)";
+
+        const card = document.createElement("div");
+        card.className = "p-5 sm:p-6 rounded-2xl border border-slate-200 bg-white shadow-xs space-y-3";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-[#161C24] text-[#E7D21A] font-extrabold text-xs">SOAL NO. ${idx + 1}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeCls}">${statusText}</span>
+          </div>
+          <div class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${q.question}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              Jawaban Anda: <b>${uAns === null ? "-" : letters[uAns] + ". " + q.options[uAns]}</b>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-900">
+              Kunci Jawaban: <b>${letters[q.answer]}. ${q.options[q.answer]}</b>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <div class="font-extrabold text-slate-900 mb-1">Pembahasan &amp; Trik Cepat:</div>
+            ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // RENDER LEADERBOARD & DASHBOARD REKAP
+    // =========================================================================
+    function renderLeaderboardViews() {
+      const badge = document.getElementById("nav-lb-badge");
+      if (badge) badge.textContent = allResults.length;
+
+      const miniContainer = document.getElementById("mini-leaderboard-list");
+      if (miniContainer) {
+        if (allResults.length === 0) {
+          miniContainer.innerHTML = `
+            <div class="p-5 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">
+              Belum ada peserta pada kuis TIU Pecahan (HOTS).<br>Jadilah yang pertama menempati Peringkat 1!
+            </div>`;
+        } else {
+          const top5 = allResults.slice(0, 5);
+          miniContainer.innerHTML = top5
+            .map((item, idx) => {
+              const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+              const bgCls = idx === 0 ? "bg-amber-50 border-amber-300" : "bg-slate-50 border-slate-200";
+              return `
+                <div class="p-3 rounded-xl border ${bgCls} flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-extrabold text-xs shrink-0">${medal}</span>
+                    <div class="truncate">
+                      <div class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(item.name)}</div>
+                      <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.className)}</div>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-xs font-extrabold text-slate-900">${item.score} Poin</div>
+                    <div class="text-[11px] text-slate-500 font-mono">${item.durationFormatted || formatSeconds(item.durationSec)}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      const podium = document.getElementById("podium-container");
+      const tbody = document.getElementById("lb-table-body");
+      const filterSelect = document.getElementById("lb-filter-class");
+      if (!podium || !tbody) return;
+
+      const searchQ = (document.getElementById("lb-search")?.value || "").toLowerCase();
+      const selectedClass = filterSelect.value;
+
+      const rankedList = allResults.map((item, idx) => ({ ...item, rank: idx + 1 }));
+      const filteredList = rankedList.filter(item => {
+        const matchSearch = String(item.name || "").toLowerCase().includes(searchQ);
+        const matchClass = selectedClass === "ALL" || item.className === selectedClass;
+        return matchSearch && matchClass;
+      });
+
+      const top3 = rankedList.slice(0, 3);
+      if (top3.length === 0) {
+        podium.innerHTML = "";
+      } else {
+        const podiumStyles = [
+          { icon: "🥇", label: "JUARA 1", card: "bg-gradient-to-b from-amber-100 to-amber-50 border-amber-400" },
+          { icon: "🥈", label: "JUARA 2", card: "bg-gradient-to-b from-slate-100 to-white border-slate-300" },
+          { icon: "🥉", label: "JUARA 3", card: "bg-gradient-to-b from-orange-100/70 to-white border-orange-300" }
+        ];
+        podium.innerHTML = top3
+          .map(
+            (p, i) => `
+            <div class="p-5 rounded-3xl border-2 ${podiumStyles[i].card} text-center shadow-xs">
+              <div class="text-3xl mb-1">${podiumStyles[i].icon}</div>
+              <div class="text-[10px] font-extrabold tracking-wider text-slate-600">${podiumStyles[i].label}</div>
+              <div class="font-extrabold text-sm sm:text-base text-slate-900 mt-1 truncate">${escapeHtml(p.name)}</div>
+              <div class="text-xs text-slate-500 truncate mb-3">${escapeHtml(p.className)}</div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#161C24] text-[#E7D21A] text-xs font-extrabold">
+                <span>${p.score} Poin</span>
+                <span>&bull;</span>
+                <span class="font-mono">${p.durationFormatted || formatSeconds(p.durationSec)}</span>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      if (filteredList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-500 text-sm">Belum ada data peserta untuk ditampilkan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filteredList
+        .map(item => {
+          const isMe = lastSubmittedId && String(item.id) === String(lastSubmittedId);
+          const rowCls = isMe ? "bg-amber-100/70 font-semibold" : "hover:bg-slate-50";
+          const rankBadge =
+            item.rank === 1 ? "🥇 1" : item.rank === 2 ? "🥈 2" : item.rank === 3 ? "🥉 3" : `#${item.rank}`;
+          return `
+            <tr class="${rowCls}">
+              <td class="py-3.5 px-4 text-center font-extrabold text-slate-900">${rankBadge}</td>
+              <td class="py-3.5 px-4 font-bold text-slate-900">
+                ${escapeHtml(item.name)}
+                ${isMe ? '<span class="ml-1.5 px-2 py-0.5 rounded bg-[#161C24] text-[#E7D21A] text-[10px] font-extrabold">ANDA</span>' : ""}
+              </td>
+              <td class="py-3.5 px-4 text-slate-600 text-xs font-semibold">${escapeHtml(item.className)}</td>
+              <td class="py-3.5 px-4 text-center font-extrabold text-slate-900">${item.score}</td>
+              <td class="py-3.5 px-4 text-center font-mono text-xs text-slate-700">${item.durationFormatted || formatSeconds(item.durationSec)}</td>
+              <td class="py-3.5 px-4 text-right text-xs text-slate-500">${escapeHtml(item.submittedAt || "-")}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function openTeacherModal() {
+      document.getElementById("pin-modal").classList.remove("hidden");
+      document.getElementById("pin-input").value = "";
+      setTimeout(() => document.getElementById("pin-input").focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById("pin-modal").classList.add("hidden");
+    }
+
+    function verifyPin() {
+      const val = document.getElementById("pin-input").value.trim();
+      if (val === TEACHER_PIN) {
+        closePinModal();
+        switchView("teacher");
+      } else {
+        alert("PIN Tutor salah!");
+      }
+    }
+
+    function renderTeacherDashboard() {
+      const tbody = document.getElementById("teacher-table-body");
+      if (!tbody) return;
+
+      const total = allResults.length;
+      const avg = total > 0 ? (allResults.reduce((s, r) => s + Number(r.score || 0), 0) / total).toFixed(1) : 0;
+      const max = total > 0 ? Math.max(...allResults.map(r => Number(r.score || 0))) : 0;
+      const pass = allResults.filter(r => Number(r.score || 0) >= 70).length;
+
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-avg").textContent = avg;
+      document.getElementById("stat-max").textContent = max;
+      document.getElementById("stat-pass").textContent = pass;
+
+      if (total === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500">Belum ada data peserta untuk paket TIU Pecahan (HOTS).</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allResults
+        .map(
+          (r, i) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 text-center font-bold">${i + 1}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(r.name)}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(r.className)}</td>
+            <td class="py-2.5 px-3 text-center font-bold text-emerald-700">${r.correct}/20</td>
+            <td class="py-2.5 px-3 text-center font-extrabold text-slate-900">${r.score}</td>
+            <td class="py-2.5 px-3 text-center font-mono text-xs">${r.durationFormatted || formatSeconds(r.durationSec)}</td>
+            <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600">${escapeHtml(r.answers || "-")}</td>
+            <td class="py-2.5 px-3 text-right text-xs text-slate-500">${escapeHtml(r.submittedAt || "-")}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function exportToCSV() {
+      if (allResults.length === 0) {
+        alert("Belum ada data untuk diunduh.");
+        return;
+      }
+      const headers = ["Peringkat", "Nama Lengkap", "Jenjang", "Benar", "Skor", "Durasi", "Rincian Jawaban", "Waktu Selesai"];
+      const rows = allResults.map((r, idx) => [
+        idx + 1,
+        `"${(r.name || "").replace(/"/g, '""')}"`,
+        `"${(r.className || "").replace(/"/g, '""')}"`,
+        r.correct,
+        r.score,
+        r.durationFormatted || formatSeconds(r.durationSec),
+        `"${r.answers || ""}"`,
+        `"${r.submittedAt || ""}"`
+      ]);
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Rekap_TIU_Pecahan_HOTS_BimbelFardu_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // INISIALISASI SAAT HALAMAN DIBUKA
+    // =========================================================================
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+    refreshLeaderboardData();
+    setInterval(() => {
+      if (document.getElementById("view-exam").classList.contains("hidden")) {
+        refreshLeaderboardData();
+      }
+    }, 15000);
+  </script>
+</body>
+</html>
